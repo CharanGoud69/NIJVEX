@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06111f">
+  <meta name="description" content="NIJVEX — verify college notices, messages and payment details against authorized records.">
+  <title>{% block title %}NIJVEX | Verify Before You Trust{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static',filename='cinematic.css') }}">
+  <link rel="stylesheet" href="{{url_for('static',filename='trust-ui.css')}}"><script src="{{url_for('static',filename='trust-ui.js')}}" defer></script>
+  <script src="{{ url_for('static',filename='app-ui.js') }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="{{url_for('home')}}" aria-label="NIJVEX home">
+        <span class="brand-mark" aria-hidden="true">N<span class="brand-spark">✦</span></span>
+        <span class="brand-word">NIJ<span>VEX</span><small>TRUST VERIFICATION</small></span>
+      </a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-navigation" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+      <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
+        <a href="{{url_for('home')}}#verify" class="nav-link">Verification hub</a>
+        <a href="{{url_for('notice_board')}}" class="nav-link">Notice board</a>
+        <a href="{{url_for('payment')}}" class="nav-link">Payments</a>
+        <a class="nav-cta" href="{{url_for('admin' if is_admin else 'login')}}"><span class="nav-lock" aria-hidden="true">↗</span> {{'Admin dashboard' if is_admin else 'Admin access'}}</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell main-shell" id="main-content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category,message in messages %}
+        <div class="alert {{category}}" role="status"><span class="alert-glyph" aria-hidden="true">{% if category == 'success' %}✓{% elif category == 'error' %}!{% else %}i{% endif %}</span><span>{{message}}</span></div>
+      {% endfor %}
+    {% endwith %}
+    {% if demo_mode %}<div class="alert warning">DEMO MODE · Synthetic records only. Do not send real payments.</div>{% endif %}{% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><strong class="footer-brand">NIJVEX<span> ✦</span></strong><p>Verify Before You Trust.</p></div>
+      <div class="footer-note">Checks are based on authorized registry records. No automatic bank verification or direct college-app integration is active.</div>
+      <div class="footer-tools"><a href="{{url_for('trust_guide')}}" class="footer-link">Trust guide ↗</a><a href="{{url_for('report')}}" class="footer-link">Report a concern ↗</a></div>
+    </div>
+  </footer>
+</body>
+</html>

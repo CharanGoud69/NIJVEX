@@ -1,0 +1,7 @@
+GET /api/v1/notices
+Returns registry notices and state. Source authority comes from the college-controlled host.
+POST /api/v1/compare
+Content-Type: application/json
+{"notice_id":1,"received":"Your forwarded text"}
+Always check registry_state: WITHDRAWN overrides any text match.
+This API is read/compare only; no live college ERP or bank integration is active.

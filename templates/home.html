@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero cinematic-hero" aria-labelledby="hero-heading">
+  <div class="cinema-scene" aria-hidden="true"><div class="cinema-campus"></div><div class="cinema-aurora cinema-aurora-a"></div><div class="cinema-aurora cinema-aurora-b"></div><div class="cinema-beam"></div><div class="cinema-grid"></div><canvas class="cinema-particles"></canvas><div class="cinema-vignette"></div></div>
+  <span class="scene-caption" aria-hidden="true"><span class="scene-caption-line"></span> BUILT FOR THE CAMPUS WORLD <span class="scene-caption-index">01 — 03</span></span>
+  <div class="hero-aura hero-aura-one" aria-hidden="true"></div><div class="hero-aura hero-aura-two" aria-hidden="true"></div>
+  <div class="hero-copy cinematic-reveal">
+    <div class="hero-kicker"><span class="kicker-shine" aria-hidden="true"></span><span class="live-dot"></span> THE TRUST LAYER FOR CAMPUS INFORMATION</div>
+    <h1 id="hero-heading">Don't just<br>read it. <em>Verify it.</em></h1>
+    <p>Received a notice, message or payment request? Check it against information registered by your college administrator—before you act on it.</p>
+    <div class="hero-actions"><a class="button button-mint" href="#verify">Start verification <span aria-hidden="true">↗</span></a><a class="button button-outline-light" href="{{url_for('notice_board')}}">Explore official notices</a></div>
+    <div class="hero-assurance"><span class="assurance-dot">✓</span> File fingerprints, not uploaded PDFs, are stored <span class="assurance-separator">·</span> Registry-based results</div>
+  </div>
+  <div class="hero-visual cinematic-reveal" aria-label="Illustrative example of a verification result">
+    <div class="preview-decoration preview-decoration-top"></div>
+    <div class="preview-card cinema-tilt-target">
+      <div class="preview-header"><span class="preview-mark">N<span>✦</span></span><span class="preview-label">LIVE INTERFACE / SAMPLE</span><span class="preview-dots">•••</span></div>
+      <div class="preview-file"><span class="preview-file-icon">PDF</span><span><strong>Campus notice.pdf</strong><small>Document integrity check</small></span><span class="preview-check">✓</span></div>
+      <div class="preview-divider"></div>
+      <div class="preview-caption">REGISTRY COMPARISON</div>
+      <div class="preview-progress"><span></span></div>
+      <div class="preview-outcome"><span class="result-mini">✓</span><span><strong>Exact match found</strong><small>Matches a registered original</small></span></div>
+      <div class="preview-footnote">Example only · Not a live result</div>
+    </div>
+    <div class="preview-floating"><span class="float-icon">◇</span><span><strong>Built for clarity</strong><small>Know what a match means</small></span></div>
+    <div class="preview-decoration preview-decoration-bottom"></div>
+  </div>
+</section>
+<section class="intro-row" aria-label="How NIJVEX works">
+  <span class="intro-label">ONE SIMPLE WORKFLOW</span>
+  <span><span class="intro-num">01</span> Receive information</span><span class="intro-arrow">→</span>
+  <span><span class="intro-num">02</span> Compare with the registry</span><span class="intro-arrow">→</span>
+  <span><span class="intro-num">03</span> Decide with confidence</span>
+</section>
+<section class="section-intro" id="verify" data-reveal><div><span class="step">THE VERIFICATION HUB</span><h2>What would you like to check?</h2><p>Choose a tool below. Every result tells you what matched—and what still needs human confirmation.</p></div><a class="textlink" href="{{url_for('trust_guide')}}">How to read your result ↗</a></section>
+<section class="tools-grid" data-reveal>
+  <article class="tool-card tool-primary" id="pdf-verification"><div class="card-header"><span class="tool-icon icon-blue" aria-hidden="true">▤</span><span class="card-index">01 / DOCUMENTS</span></div><h3>Verify a PDF notice</h3><p>Check whether a forwarded PDF is byte-for-byte identical to an admin-registered document using SHA-256.</p><form action="{{url_for('verify')}}" method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{csrf}}"><label class="upload-zone">Choose PDF document <span>PDF only · max 8 MB</span><input type="file" name="document" accept=".pdf,application/pdf" required></label><button type="submit" class="button button-dark full-width">Verify document <span>↗</span></button></form><small class="muted-line">No exact match doesn't automatically mean fraud.</small></article>
+  <article class="tool-card" id="text-verification"><div class="card-header"><span class="tool-icon icon-purple" aria-hidden="true">≋</span><span class="card-index">02 / MESSAGES</span></div><h3>Check a forwarded text</h3><p>Compare a received message to a registered text fingerprint, or choose a public notice to see differences.</p><form action="{{url_for('verify_text')}}" method="post"><input type="hidden" name="csrf" value="{{csrf}}"><label>Message to verify<textarea name="message" rows="4" maxlength="3000" required placeholder="Paste the forwarded message here..."></textarea></label><label>Reference notice <span class="optional">(optional)</span><select name="notice_id"><option value="">Check against registered text fingerprints</option>{% for b in bulletins %}<option value="{{b.id}}">{{b.title}}</option>{% endfor %}</select></label><button class="button button-dark full-width" type="submit">Verify message <span>↗</span></button></form><small class="muted-line">Case and whitespace are normalized. Punctuation, amounts and UPI identifiers stay significant.</small></article>
+  <article class="tool-card" id="upi-verification"><div class="card-header"><span class="tool-icon icon-teal" aria-hidden="true">₹</span><span class="card-index">03 / PAYMENTS</span></div><h3>Check a payment UPI ID</h3><p>Compare a UPI ID from a message against the destination currently registered by the college admin.</p><form action="{{url_for('verify_upi')}}" method="post"><input type="hidden" name="csrf" value="{{csrf}}"><label>UPI ID you received<input name="upi" placeholder="example@bank" maxlength="360" autocomplete="off" required></label><button type="submit" class="button button-dark full-width">Compare UPI ID <span>↗</span></button></form><a class="arrow-link inspect-inline" href="{{url_for('inspect_payment')}}">Have a UPI payment link? Inspect it ↗</a><div class="registry-mini"><span class="registry-mini-label">REGISTERED DESTINATION · DEMO</span><strong>{{details.payee}}</strong><span class="mono">{{details.upi}}</span></div><small class="muted-line">A match is not proof of bank ownership or payment. Don't transfer real money using demo details.</small></article>
+</section>
+<section class="home-lower-grid" data-reveal><article class="lower-panel"><div class="lower-heading"><span class="tool-icon icon-amber" aria-hidden="true">↗</span><div><span class="step">STUDENT TOOLS</span><h3>Payment receipt review</h3></div></div><p>Submitted a fee payment? Check your request status. Only an authorized admin can mark the payment as verified after checking trusted records.</p><a class="arrow-link" href="{{url_for('payment')}}">Submit or track a payment <span>↗</span></a></article><article class="lower-panel"><div class="lower-heading"><span class="tool-icon icon-blue" aria-hidden="true">☷</span><div><span class="step">OFFICIAL UPDATES</span><h3>Public notice board</h3></div></div><div class="mini-notice-list">{% for b in bulletins[:3] %}<a class="mini-notice" href="{{url_for('notice_detail',notice_id=b.id)}}"><span>{{b.title}}</span><small>{{b.published_at[:10]}} ↗</small></a>{% else %}<p class="empty-copy">No public notices yet. An admin can publish one.</p>{% endfor %}</div><a class="arrow-link" href="{{url_for('notice_board')}}">View all notices <span>↗</span></a></article></section>
+<section class="registry-panel"><div><span class="step">REGISTRY TRANSPARENCY</span><h3>Recently registered PDF originals</h3><p>Titles are visible; uploaded student PDFs aren't saved as copies.</p></div><div class="registry-list">{% for n in notices %}<div class="registry-row"><span class="list-icon">▤</span><strong>{{n.title}}</strong><small>{{n.created_at[:10]}}</small></div>{% else %}<div class="empty-copy">No PDFs registered yet. An admin can register an official original.</div>{% endfor %}</div></section>
+{% endblock %}

@@ -1,0 +1,20 @@
+NIJVEX CINEMATIC DARK UI — v3
+
+What changed:
+- Dark palette across homepage, verification pages, admin and notice pages.
+- Original campus-night.svg vector backdrop and ambient moving light layers.
+- Animated sample verification card, parallax depth on desktop, gentle scroll entrance.
+- Subtle canvas particles (30 fps max), automatically pause in background tabs.
+- Reduced-motion accessibility setting disables motion.
+- No new Python packages or external image/CDN dependencies.
+- Flask routes, forms, field names, SQLite database logic unchanged.
+
+Installation:
+1. BACK UP your currently working NIJVEX folder and database.
+2. Extract this ZIP to a NEW folder, without overwriting the working folder.
+3. Copy your existing campusproof.db next to app.py if you want your existing registered records.
+4. Run python smoke_test.py, then python app.py.
+5. Hard-refresh the browser (Ctrl+Shift+R).
+6. Check PDF, text, UPI, admin, notice board and payment paths.
+
+Note: The file campusproof.db is intentionally not included.
